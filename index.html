@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Pero Corre DOOM? — Feria 2026</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Permanent+Marker&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =============================================
+       VARIABLES CSS — Cambiá estos valores para
+       modificar toda la paleta del sitio
+       ============================================= */
+    :root {
+      --rojo:       #c0392b;        /* Rojo DOOM principal */
+      --rojo-vivo:  #e74c3c;        /* Rojo brillante para hover */
+      --fondo:      #0a0a0a;        /* Negro profundo */
+      --fondo2:     #111111;        /* Negro más claro para secciones alternas */
+      --fondo3:     #1a0a0a;        /* Negro con tono rojizo */
+      --texto:      #e8e0d0;        /* Crema suave para texto */
+      --texto-dim:  rgba(232,224,208,0.6); /* Texto atenuado */
+      --acento:     #ff6b35;        /* Naranja para detalles secundarios */
+      --tarjeta:    #141414;        /* Fondo de tarjetas */
+      --borde:      rgba(192,57,43,0.3);   /* Borde sutil rojo */
+      --fuente-doom:  'Orbitron', sans-serif;      /* Fuente de títulos */
+      --fuente-grunge:'Permanent Marker', cursive; /* Fuente expresiva */
+      --fuente-cuerpo:'Inter', sans-serif;         /* Fuente de texto normal */
+      --transicion: 0.3s ease;
+    }
+
+    /* RESET BÁSICO — elimina márgenes por defecto */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* SCROLLBAR personalizada (solo Chrome/Edge) */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--fondo); }
+    ::-webkit-scrollbar-thumb { background: var(--rojo); border-radius: 3px; }
+
+    /* BODY */
+    body {
+      background-color: var(--fondo);
+      color: var(--texto);
+      font-family: var(--fuente-cuerpo);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Textura de ruido sutil sobre toda la página (decorativo) */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9998;
+    }
+
+    /* =============================================
+       HEADER — Barra de navegación fija arriba
+       ============================================= */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 60px;
+      border-bottom: 2px solid var(--rojo);
+      position: sticky;
+      top: 0;
+      background: rgba(10,10,10,0.97);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+    }
+
+    /* LOGO */
+    .logo {
+      font-family: var(--fuente-doom);
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--rojo-vivo);
+      letter-spacing: 4px;
+      text-shadow: 0 0 20px rgba(231,76,60,0.5);
+    }
+
+    /* MENÚ */
+    nav ul { display: flex; gap: 30px; list-style: none; }
+
+    nav a {
+      color: var(--texto);
+      text-decoration: none;
+      font-family: var(--fuente-doom);
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.6;
+      transition: opacity var(--transicion), color var(--transicion);
+    }
+    nav a:hover { opacity: 1; color: var(--rojo-vivo); }
+
+    /* =============================================
+       HERO — Pantalla principal con título grande
+       ============================================= */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 40px;
+      background:
+        radial-gradient(ellipse at center, rgba(192,57,43,0.15) 0%, transparent 70%),
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 3px,
+          rgba(192,57,43,0.03) 3px,
+          rgba(192,57,43,0.03) 4px
+        );
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Líneas decorativas de fondo del hero */
+    .hero::before {
+      content: 'DOOM';
+      position: absolute;
+      font-family: var(--fuente-doom);
+      font-size: 30vw;
+      font-weight: 900;
+      color: rgba(192,57,43,0.04);
+      letter-spacing: -10px;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* Etiqueta pequeña encima del título */
+    .hero-label {
+      font-family: var(--fuente-doom);
+      font-size: 0.65rem;
+      letter-spacing: 5px;
+      color: var(--acento);
+      margin-bottom: 20px;
+      opacity: 0.8;
+    }
+
+    /* TÍTULO PRINCIPAL */
+    .hero h1 {
+      font-family: var(--fuente-doom);
+      font-size: clamp(2.5rem, 7vw, 6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      max-width: 900px;
+      margin-bottom: 8px;
+      color: #ffffff;
+      text-shadow:
+        0 0 40px rgba(192,57,43,0.6),
+        0 0 80px rgba(192,57,43,0.2);
+    }
+
+    /* Subtítulo */
+    .hero h2 {
+      font-family: var(--fuente-doom);
+      font-size: clamp(0.7rem, 1.5vw, 0.9rem);
+      font-weight: 400;
+      color: var(--acento);
+      max-width: 650px;
+      margin-bottom: 36px;
+      line-height: 1.6;
+      letter-spacing: 1px;
+    }
+
+    /* CHIPS de datos del proyecto */
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    .chip {
+      background: rgba(192,57,43,0.1);
+      border: 1px solid var(--borde);
+      color: var(--texto);
+      font-size: 0.68rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 2px;
+      font-family: var(--fuente-doom);
+      transition: border-color var(--transicion);
+    }
+    .chip:hover { border-color: var(--rojo-vivo); }
+
+    /* BOTÓN PRINCIPAL */
+    .btn-doom {
+      display: inline-block;
+      background: var(--rojo);
+      color: #fff;
+      padding: 14px 40px;
+      font-family: var(--fuente-doom);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%); /* Forma romboidea */
+      transition: background var(--transicion), box-shadow var(--transicion);
+    }
+    .btn-doom:hover {
+      background: var(--rojo-vivo);
+      box-shadow: 0 0 30px rgba(231,76,60,0.5);
+    }
+
+    /* =============================================
+       DIVISOR — línea decorativa entre secciones
+       ============================================= */
+    .divisor {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 60px;
+      margin: 10px 0;
+      opacity: 0.3;
+    }
+    .divisor::before, .divisor::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rojo);
+    }
+    .divisor span {
+      font-family: var(--fuente-doom);
+      font-size: 0.6rem;
+      color: var(--rojo);
+      letter-spacing: 3px;
+    }
+
+    /* =============================================
+       SECCIÓN DE TEXTO GENÉRICA
+       ============================================= */
+    .seccion {
+      padding: 70px 60px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Etiqueta encima del título */
+    .sec-label {
+      font-family: var(--fuente-doom);
+      font-size: 0.62rem;
+      letter-spacing: 4px;
+      color: var(--rojo-vivo);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .seccion h2 {
+      font-family: var(--fuente-doom);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 28px;
+      padding-left: 18px;
+      border-left: 3px solid var(--rojo); /* Línea lateral roja */
+    }
+
+    .seccion p {
+      font-size: 0.93rem;
+      line-height: 1.9;
+      color: var(--texto-dim);
+      margin-bottom: 14px;
+    }
+
+    /* Listas estilizadas */
+    .seccion ul { list-style: none; margin: 16px 0; }
+    .seccion ul li {
+      font-size: 0.88rem;
+      color: var(--texto-dim);
+      line-height: 1.7;
+      padding-left: 22px;
+      position: relative;
+      margin-bottom: 6px;
+    }
+    /* Viñeta roja personalizada */
+    .seccion ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--rojo-vivo);
+    }
+
+    /* Fondo oscuro rojizo para secciones alternas */
+    .seccion-alt {
+      background-color: var(--fondo3);
+      border-top: 1px solid var(--borde);
+      border-bottom: 1px solid var(--borde);
+    }
+    .seccion-alt .seccion { max-width: 960px; }
+
+    /* =============================================
+       GRID DE OBJETIVOS — 2 columnas
+       ============================================= */
+    .grid-objetivos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .obj-item {
+      background: rgba(192,57,43,0.06);
+      border: 1px solid var(--borde);
+      padding: 18px 20px;
+      transition: border-color var(--transicion), background var(--transicion);
+    }
+    .obj-item:hover {
+      border-color: var(--rojo-vivo);
+      background: rgba(192,57,43,0.1);
+    }
+
+    .obj-num {
+      font-family: var(--fuente-doom);
+      color: var(--rojo-vivo);
+      font-size: 1.1rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .obj-item p {
+      font-size: 0.83rem !important;
+      margin-bottom: 0 !important;
+    }
+
+    /* =============================================
+       CARRUSEL DE PROTOTIPOS
+       ============================================= */
+    .seccion-carrusel {
+      padding: 70px 0 80px;
+    }
+
+    .carrusel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 60px;
+      margin-bottom: 36px;
+    }
+
+    .carrusel-header h2 {
+      font-family: var(--fuente-doom);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #fff;
+      padding-left: 18px;
+      border-left: 3px solid var(--rojo);
+    }
+
+    /* Botones de flecha */
+    .carrusel-controles { display: flex; gap: 10px; }
+
+    .btn-flecha {
+      width: 44px; height: 44px;
+      border: 1px solid var(--borde);
+      background: transparent;
+      color: var(--rojo-vivo);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all var(--transicion);
+      display: flex; align-items: center; justify-content: center;
+      clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    }
+    .btn-flecha:hover {
+      background: var(--rojo);
+      color: #fff;
+      border-color: var(--rojo);
+      box-shadow: 0 0 15px rgba(192,57,43,0.4);
+    }
+
+    /* Contenedor con overflow oculto */
+    .carrusel-wrapper {
+      overflow: hidden;
+      padding: 0 60px;
+    }
+
+    /* Tira interna que se desplaza */
+    .carrusel-track {
+      display: flex;
+      gap: 24px;
+      transition: transform 0.5s cubic-bezier(0.25,0.1,0.25,1);
+      will-change: transform;
+    }
+
+    /* =============================================
+       TARJETA INDIVIDUAL DEL CARRUSEL
+       ============================================= */
+    .tarjeta {
+      min-width: calc(33.33% - 16px); /* 3 visibles a la vez — cambiá a 50% para 2 */
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      flex-shrink: 0;
+      transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+    .tarjeta:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 40px rgba(192,57,43,0.2);
+      border-color: rgba(192,57,43,0.6);
+    }
+
+    /* Área de imagen/color de cada tarjeta */
+    .tarjeta-imagen {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Colores distintos para cada tarjeta */
+    .img-1 { background: linear-gradient(135deg, #1a0505, #4a0d0d); }
+    .img-2 { background: linear-gradient(135deg, #0d0505, #3d1a0a); }
+    .img-3 { background: linear-gradient(135deg, #05050d, #1a0d3d); }
+    .img-4 { background: linear-gradient(135deg, #0a0a05, #2a2a0d); }
+
+    /* Ícono central de la tarjeta */
+    .tarjeta-icono {
+      font-size: 4rem;
+      filter: drop-shadow(0 0 16px rgba(192,57,43,0.6));
+    }
+
+    /* Etiqueta de categoría arriba a la derecha */
+    .tarjeta-tag {
+      position: absolute;
+      top: 12px; right: 12px;
+      background: var(--rojo);
+      color: #fff;
+      font-family: var(--fuente-doom);
+      font-size: 0.58rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+    }
+
+    /* Contenido de texto de la tarjeta */
+    .tarjeta-contenido { padding: 22px 24px; }
+
+    .tarjeta-contenido h3 {
+      font-family: var(--fuente-doom);
+      font-size: 0.9rem;
+      color: #fff;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .tarjeta-contenido p {
+      font-size: 0.8rem;
+      color: var(--texto-dim);
+      line-height: 1.7;
+    }
+
+    /* Puntitos indicadores */
+    .indicadores {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 32px;
+    }
+
+    .punto {
+      width: 8px; height: 8px;
+      background: rgba(192,57,43,0.25);
+      border: none;
+      cursor: pointer;
+      transition: all var(--transicion);
+      padding: 0;
+    }
+    .punto.activo {
+      background: var(--rojo-vivo);
+      width: 24px;
+      box-shadow: 0 0 8px var(--rojo-vivo);
+    }
+
+    /* =============================================
+       GRID DE RESULTADOS — 3 columnas o 2 según la cantidad
+       ============================================= */
+    .grid-resultados {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .resultado-item {
+      background: rgba(192,57,43,0.05);
+      border: 1px solid var(--borde);
+      padding: 22px;
+      transition: border-color var(--transicion);
+    }
+    .resultado-item:hover { border-color: var(--rojo-vivo); }
+
+    .resultado-item h4 {
+      font-family: var(--fuente-doom);
+      color: var(--rojo-vivo);
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .resultado-item p {
+      font-size: 0.82rem;
+      color: var(--texto-dim);
+      line-height: 1.65;
+    }
+
+    /* =============================================
+       SECCIÓN DE ARSENAL
+       ============================================= */
+    .grid-arsenal {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    .card-arsenal {
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      padding: 28px 24px;
+      transition: all var(--transicion);
+      position: relative;
+    }
+    /* Esquina decorativa en las tarjetas */
+    .card-arsenal::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 20px; height: 20px;
+      border-top: 2px solid var(--rojo);
+      border-right: 2px solid var(--rojo);
+    }
+
+    .card-arsenal:hover {
+      border-color: var(--rojo-vivo);
+      box-shadow: 0 0 25px rgba(192,57,43,0.15);
+      transform: translateY(-4px);
+    }
+
+    /* Tarjeta destacada (highlighted) */
+    .card-arsenal.destacada {
+      border-color: var(--rojo);
+      background: rgba(192,57,43,0.08);
+    }
+    .card-arsenal.destacada::after {
+      content: '★ FEATURED';
+      position: absolute;
+      top: 14px; right: 14px;
+      font-family: var(--fuente-doom);
+      font-size: 0.55rem;
+      color: var(--rojo-vivo);
+      letter-spacing: 2px;
+    }
+
+    .card-arsenal h3 {
+      font-family: var(--fuente-doom);
+      font-size: 0.9rem;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .card-arsenal p {
+      font-size: 0.83rem;
+      color: var(--texto-dim);
+      line-height: 1.7;
+    }
+
+    /* =============================================
+       FOOTER
+       ============================================= */
+    footer {
+      text-align: center;
+      padding: 44px 20px;
+      border-top: 2px solid var(--rojo);
+      margin-top: 40px;
+      background: var(--fondo3);
+    }
+
+    footer p {
+      font-family: var(--fuente-doom);
+      font-size: 0.7rem;
+      color: var(--texto-dim);
+      line-height: 2;
+      letter-spacing: 1px;
+    }
+
+    footer span { color: var(--rojo-vivo); }
+
+    /* =============================================
+       RESPONSIVE — Celular (< 768px)
+       ============================================= */
+    @media (max-width: 768px) {
+      header { padding: 16px 20px; }
+      nav ul { gap: 16px; }
+
+      .hero { padding: 60px 20px; min-height: auto; }
+
+      .seccion { padding: 50px 24px; }
+      .carrusel-header { padding: 0 24px; }
+      .carrusel-wrapper { padding: 0 24px; }
+
+      /* En celular las tarjetas ocupan casi toda la pantalla */
+      .tarjeta { min-width: calc(100% - 10px); }
+
+      /* Grid de 1 columna */
+      .grid-objetivos,
+      .grid-resultados,
+      .grid-arsenal { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">DOOM</div>
+    <nav>
+      <ul>
+        <li><a href="#resumen">Resumen</a></li>
+        <li><a href="#intro">Intro</a></li>
+        <li><a href="#arsenal">Arsenal</a></li>
+        <li><a href="#resultados">Resultados</a></li>
+        <li><a href="#conclusiones">Conclusiones</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <section class="hero">
+    <p class="hero-label">Feria Distrital · Regional · Provincial — 2026</p>
+
+    <h1>¿PERO CORRE DOOM?</h1>
+
+    <h2>Experimentación tecnológica y robótica aplicada<br>a dispositivos no convencionales</h2>
+
+    <div class="hero-chips">
+      <span class="chip">Secundario Técnico</span>
+      <span class="chip">Ed. Técnico Profesional</span>
+      <span class="chip">Tecnología · Programación · Robótica</span>
+      <span class="chip">Ezpeleta Oeste · Bs. As.</span>
+      <span class="chip">Docente: D'Aversa Barbara</span>
+    </div>
+    <img src="DOOM_ The Chill Ages - Pixel Jeff.gif" alt="">
+
+  </section>
+
+
+  <div class="divisor"><span>///</span></div>
+
+
+  <div class="seccion-alt" id="resumen">
+    <div class="seccion">
+      <h2>Resumen del Proyecto</h2>
+      <p>
+        El proyecto surge a partir del meme tecnológico que plantea la posibilidad de ejecutar el videojuego
+        DOOM en dispositivos electrónicos que originalmente no fueron diseñados para videojuegos.
+      </p>
+      <p>
+        La investigación se centra en analizar qué características técnicas permiten ejecutar software
+        complejo en dispositivos alternativos y qué modificaciones son necesarias para lograrlo.
+        Paralelamente, se incorporan desarrollos robóticos experimentales, incluyendo un brazo robótico
+        programable y pequeños robots capaces de jugar al fútbol mediante sensores y controladores
+        electrónicos.
+      </p>
+      <p>
+        El proyecto es desarrollado de manera articulada entre estudiantes de 4° año de Programación y
+        estudiantes de 6° año, quienes participan en el diseño y programación de un sitio web para
+        documentar y presentar las distintas etapas del trabajo.
+      </p>
+    </div>
+  </div>
+
+
+  <div class="divisor"><span>///</span></div>
+
+
+  <div id="intro">
+    <div class="seccion">
+      <h2>¿Qué es DOOM y por qué?</h2>
+      <p>
+        DOOM es el shooter más influyente de la franquicia e historia de los videojuegos, famoso por
+        definir el género FPS. Creado por id Software en 1993, sigue la cruzada del Doom Slayer contra
+        hordas demoníacas.
+      </p>
+      <p>
+        El proyecto se origina a partir del meme <em>"Can it run DOOM?"</em>, asociado a la práctica de
+        ejecutar el videojuego en dispositivos electrónicos poco convencionales. Esta práctica se convirtió
+        en fenómeno dentro de comunidades de programación y electrónica porque DOOM posee una
+        estructura adaptable a múltiples sistemas.
+      </p>
+      <p>
+        La situación problemática central consiste en determinar hasta qué punto dispositivos electrónicos
+        no diseñados para videojuegos pueden ejecutar programas complejos mediante modificaciones de
+        hardware y software.
+      </p>
+
+      <div class="grid-objetivos">
+        <div class="obj-item">
+          <span class="obj-num">01</span>
+          <p>Investigar las capacidades técnicas de distintos dispositivos electrónicos.</p>
+        </div>
+        <div class="obj-item">
+          <span class="obj-num">02</span>
+          <p>Analizar compatibilidades entre hardware y software.</p>
+        </div>
+        <div class="obj-item">
+          <span class="obj-num">03</span>
+          <p>Desarrollar estrategias de adaptación tecnológica.</p>
+        </div>
+        <div class="obj-item">
+          <span class="obj-num">04</span>
+          <p>Diseñar y construir prototipos robóticos experimentales.</p>
+        </div>
+        <div class="obj-item">
+          <span class="obj-num">05</span>
+          <p>Desarrollar herramientas digitales para documentar y comunicar el proyecto.</p>
+        </div>
+        <div class="obj-item">
+          <span class="obj-num">06</span>
+          <p>Promover el trabajo colaborativo y el aprendizaje basado en problemas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="divisor"><span>///</span></div>
+
+
+  <div class="seccion-alt" id="arsenal">
+    <div class="seccion">
+      <h2>El Arsenal Esencial</h2>
+      <p>
+        Parte de la investigación incluye conocer en profundidad el juego que se intenta ejecutar.
+        DOOM definió el género FPS con su arsenal icónico y su diseño de niveles brutal.
+      </p>
+
+      <div class="grid-arsenal">
+        <div class="card-arsenal">
+          <h3>Escopeta de Combate</h3>
+          <p>Tu mejor amiga para las distancias cortas. Fiable, ruidosa y devastadora contra Imps.</p>
+        </div>
+        <div class="card-arsenal destacada">
+          <h3>BFG 9000</h3>
+          <p>Big F***ing Gun. Borra todo lo que esté en la pantalla con un solo disparo de plasma verde.</p>
+        </div>
+        <div class="card-arsenal">
+          <h3>Motosierra</h3>
+          <p>¿Te quedaste sin munición? No hay problema. Corta carne demoníaca y recupera recursos al instante.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="divisor"><span>///</span></div>
+
+
+ 
+  <div class="seccion-alt" id="metodos">
+    <div class="seccion">
+      <h2>Materiales y Métodos</h2>
+      <p>El proyecto presenta un abordaje experimental con integración de metodologías cualitativas y cuantitativas, basado en la construcción de prototipos y pruebas tecnológicas.</p>
+
+      <ul>
+        <li>Microcontroladores</li>
+        <li>Sensores y motores eléctricos</li>
+        <li>Computadoras y dispositivos electrónicos reciclados</li>
+        <li>Componentes electrónicos básicos</li>
+        <li>Software de programación y compilación</li>
+        <li>Herramientas de modelado y fabricación</li>
+        <li>Herramientas de desarrollo web y diseño digital</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <div class="divisor"><span>///</span></div>
+
+
+  <div id="resultados">
+    <div class="seccion">
+      <h2>Resultados Obtenidos</h2>
+      <p>Se realizaron pruebas preliminares de funcionamiento en distintos dispositivos electrónicos, obteniendo diferentes niveles de compatibilidad y rendimiento.</p>
+
+      <div class="grid-resultados">
+        <div class="resultado-item">
+          <h4>Hardware</h4>
+          <p>Identificación de limitaciones técnicas en memoria, procesamiento y compatibilidad de sistemas.</p>
+        </div>
+        <div class="resultado-item">
+          <h4>Robótica</h4>
+          <p>Programación básica de sistemas robóticos y construcción funcional de prototipos iniciales.</p>
+        </div>
+        <div class="resultado-item">
+          <h4>Software</h4>
+          <p>Estrategias de optimización de recursos e implementación de movimientos automatizados.</p>
+        </div>
+        <div class="resultado-item">
+          <h4>Web</h4>
+          <p>Diseño y programación inicial del sitio web del proyecto para documentar avances.</p>
+        </div>
+        <div class="resultado-item">
+          <h4>Conocimiento</h4>
+          <p>Fortalecimiento en programación, electrónica, robótica y resolución de problemas tecnológicos.</p>
+        </div>
+        <div class="resultado-item">
+          <h4>Colaboración</h4>
+          <p>Trabajo articulado entre 4° y 6° año, integrando múltiples áreas de la formación técnica.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="divisor"><span>///</span></div>
+
+
+  <div class="seccion-alt" id="conclusiones">
+    <div class="seccion">
+      <h2>Conclusiones</h2>
+      <p>El proyecto continúa en desarrollo; las conclusiones corresponden a perspectivas y resultados esperados a futuro.</p>
+      <p>Se considera probable que los dispositivos electrónicos puedan adaptarse para ejecutar programas complejos aun cuando no fueron diseñados originalmente para ello.</p>
+      <p>El trabajo articulado entre distintos años fortalece el aprendizaje colaborativo e integra robótica, programación, desarrollo web y comunicación digital desde múltiples perspectivas.</p>
+      <p>El proyecto permite vincular contenidos curriculares técnicos con la cultura digital contemporánea, favoreciendo la motivación estudiantil y la creatividad tecnológica.</p>
+    </div>
+  </div>
+
+
+  <footer>
+    <p>
+      <span>¿Pero Corre DOOM?</span><br>
+      Feria Distrital / Regional / Provincial de Educación, Arte, Ciencias y Tecnología<br>
+      República de Francia 1400 · Ezpeleta Oeste · Buenos Aires · CUE: 0622897<br>
+      Docente Asesora: D'Aversa Barbara · Inscripción: 18/05/26 · Año 2026
+    </p>
+    <br>
+    <p style="opacity:0.2;">© 2026 — Amadeo</p>
+  </footer>
+
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const track = document.getElementById("carrusel-track");
+      const tarjetas = document.querySelectorAll(".tarjeta");
+      const btnAnterior = document.getElementById("btn-anterior");
+      const btnSiguiente = document.getElementById("btn-siguiente");
+      const contenedorIndicadores = document.getElementById("indicadores");
+      
+      let indiceActual = 0;
+      let tarjetasVisibles = obtenerTarjetasVisibles();
+
+      function obtenerTarjetasVisibles() {
+        if (window.innerWidth <= 768) return 1; // En móviles se muestra de a 1
+        return 3; // En escritorio se muestran 3
+      }
+
+      // Calcula el número máximo de pasos/puntos necesarios
+      function obtenerTotalPasos() {
+        return tarjetas.length - tarjetasVisibles + 1;
+      }
+
+      // Generar puntos indicadores dinámicamente
+      function crearIndicadores() {
+        contenedorIndicadores.innerHTML = "";
+        const pasos = obtenerTotalPasos();
+        for (let i = 0; i < pasos; i++) {
+          const punto = document.createElement("button");
+          punto.classList.add("punto");
+          if (i === 0) punto.classList.add("activo");
+          punto.addEventListener("click", () => irAlIndice(i));
+          contenedorIndicadores.appendChild(punto);
+        }
+      }
+
+      function actualizarCarrusel() {
+        const pasosMaximos = obtenerTotalPasos();
+        // Evitar desbordamiento si cambia el tamaño de pantalla
+        if (indiceActual >= pasosMaximos) {
+          indiceActual = pasosMaximos - 1;
+        }
+        if (indiceActual < 0) indiceActual = 0;
+
+        // Calcular el desplazamiento basado en el ancho de una tarjeta + el gap (24px)
+        const anchoTarjeta = tarjetas[0].getBoundingClientRect().width;
+        const gap = 24;
+        const desplazamiento = indiceActual * (anchoTarjeta + gap);
+        
+        track.style.transform = `translateX(-${desplazamiento}px)`;
+
+        // Actualizar estados de los puntos
+        const puntos = document.querySelectorAll(".punto");
+        puntos.forEach((punto, index) => {
+          if (index === indiceActual) {
+            punto.classList.add("activo");
+          } else {
+            punto.classList.remove("activo");
+          }
+        });
+      }
+
+      function irAlIndice(nuevoIndice) {
+        indiceActual = nuevoIndice;
+        actualizarCarrusel();
+      }
+
+      btnSiguiente.addEventListener("click", () => {
+        const pasosMaximos = obtenerTotalPasos();
+        if (indiceActual < pasosMaximos - 1) {
+          indiceActual++;
+        } else {
+          indiceActual = 0; // Bucle: vuelve al inicio
+        }
+        actualizarCarrusel();
+      });
+
+      btnAnterior.addEventListener("click", () => {
+        if (indiceActual > 0) {
+          indiceActual--;
+        } else {
+          indiceActual = obtenerTotalPasos() - 1; // Bucle: va al final
+        }
+        actualizarCarrusel();
+      });
+
+      // Escuchar cambios de tamaño de pantalla para recalcular medidas
+      window.addEventListener("resize", () => {
+        tarjetasVisibles = obtenerTarjetasVisibles();
+        crearIndicadores();
+        actualizarCarrusel();
+      });
+
+      // Inicialización
+      crearIndicadores();
+      // Pequeño delay para asegurar que el DOM calculó bien los anchos reales
+      setTimeout(actualizarCarrusel, 100); 
+    });
+  </script>
+
+</body>
+</html> 
